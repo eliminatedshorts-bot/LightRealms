@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Light Realms | Official Store</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0e1a;
+      color: #eef2ff;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* ---------- PAGE SYSTEM (clean switching) ---------- */
+    .page-view {
+      display: none;
+      animation: fadeSlide 0.25s ease-out;
+    }
+    .page-view.active-page {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========= NAVBAR with HAMBURGER (triple line) ========= */
+    .navbar {
+      background: rgba(8, 12, 22, 0.96);
+      backdrop-filter: blur(16px);
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 200, 80, 0.3);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .nav-logo {
+      height: 46px;
+      width: auto;
+      border-radius: 12px;
+      transition: transform 0.2s;
+    }
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFDE8A, #FFB347);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    /* Hamburger button (triple line) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 22px;
+      cursor: pointer;
+      z-index: 210;
+    }
+    .hamburger span {
+      width: 100%;
+      height: 3px;
+      background-color: #FFD966;
+      border-radius: 6px;
+      transition: 0.2s;
+    }
+    /* Navigation menu (desktop) */
+    .nav-menu {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      flex-wrap: wrap;
+      transition: all 0.3s ease;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: #eef2ff;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 6px 0;
+      cursor: pointer;
+      font-family: inherit;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+    .nav-btn:hover, .nav-btn.active-tab {
+      color: #FFD966;
+      border-bottom-color: #FFD966;
+    }
+    .discord-link-nav {
+      background: #5865F2;
+      padding: 6px 18px;
+      border-radius: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: white;
+      text-decoration: none;
+      transition: 0.2s;
+      font-size: 0.9rem;
+    }
+    .discord-link-nav:hover {
+      background: #4752c4;
+      transform: scale(1.02);
+    }
+
+    /* Mobile responsive: hamburger + dropdown */
+    @media (max-width: 780px) {
+      .hamburger {
+        display: flex;
+      }
+      .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 75%;
+        height: calc(100vh - 70px);
+        background: rgba(10, 15, 28, 0.98);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 32px 28px;
+        gap: 28px;
+        transition: left 0.3s ease;
+        border-right: 1px solid #FFD966;
+        z-index: 199;
+      }
+      .nav-menu.open {
+        left: 0;
+      }
+      .nav-btn {
+        font-size: 1.3rem;
+        width: 100%;
+        text-align: left;
+        border-bottom: none;
+      }
+      .discord-link-nav {
+        margin-top: 16px;
+        width: fit-content;
+      }
+      .navbar {
+        padding: 12px 20px;
+      }
+    }
+
+    /* container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* page base */
+    .page-section {
+      padding: 70px 0 90px;
+      min-height: calc(100vh - 75px);
+    }
+    /* HOME PAGE - Banner image as separate element above stats (clearly visible) */
+    .home-bg {
+      background: #0a0e1a; /* solid dark base, banner image will be shown as <img> */
+    }
+    .ranks-bg { background: #11161f; }
+    .keys-bg { background: #0f141e; }
+    .coins-bg { background: #ffffff; color: #0f172a; }
+
+    /* titles */
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 48px;
+      letter-spacing: -0.3px;
+    }
+    .light-title {
+      background: linear-gradient(135deg, #fff, #FFE2A4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .dark-title {
+      background: linear-gradient(135deg, #1e2a3a, #2c3e50);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    /* HOME CARD (center content with server logo) */
+    .hero-card {
+      max-width: 960px;
+      margin: 0 auto;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(10px);
+      border-radius: 48px;
+      padding: 48px 36px;
+      text-align: center;
+      border: 1px solid rgba(255, 200, 80, 0.45);
+      box-shadow: 0 30px 40px -16px black;
+    }
+    .server-logo-large {
+      width: 130px;
+      margin-bottom: 20px;
+      border-radius: 28px;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.5));
+    }
+    .server-badge {
+      background: rgba(255, 215, 0, 0.18);
+      display: inline-block;
+      padding: 6px 20px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .hero-card h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFF6E0, #FFC857);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 20px;
+    }
+    .intro-text p {
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+    .highlight {
+      color: #FFD966;
+      font-weight: 700;
+    }
+    /* Banner image element - placed above stats */
+    .server-banner {
+      width: 100%;
+      border-radius: 28px;
+      margin: 24px 0 20px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+      border: 2px solid rgba(255,215,0,0.5);
+      display: block;
+    }
+    .stats-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+      margin: 28px 0 20px;
+    }
+    .stat-pill {
+      background: rgba(0,0,0,0.65);
+      border-radius: 60px;
+      padding: 6px 22px;
+      font-weight: 600;
+    }
+    .discord-button-main {
+      background: #5865F2;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 36px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      text-decoration: none;
+      color: white;
+      margin-top: 22px;
+      transition: 0.2s;
+    }
+    /* RANKS */
+    .ranks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+    }
+    .rank-card {
+      background: #1a1f2e;
+      border-radius: 32px;
+      padding: 24px 16px;
+      text-align: center;
+      transition: transform 0.2s, border 0.2s;
+      border: 1px solid rgba(255,210,80,0.2);
+    }
+    .rank-card:hover { transform: translateY(-6px); border-color: #ffcd6b; }
+    .rank-img {
+      width: 100px; height: 100px; object-fit: contain; margin: 0 auto 16px;
+      background: rgba(0,0,0,0.3); border-radius: 50%; padding: 12px;
+    }
+    .rank-name { font-size: 1.7rem; font-weight: 800; }
+    .rank-price { font-size: 1.5rem; font-weight: 700; color: #FFD966; margin: 10px 0; }
+    .buy-rank {
+      background: linear-gradient(95deg, #f0b429, #ffcd4a);
+      border: none; color: #0a0f1f; font-weight: 800; padding: 10px 20px;
+      border-radius: 40px; cursor: pointer; width: 85%; font-family: inherit;
+    }
+    /* KEYS */
+    .soon-card {
+      background: #1a2030;
+      border-radius: 56px;
+      padding: 64px 32px;
+      max-width: 700px;
+      margin: 0 auto;
+      border: 2px dashed #ffcd6b;
+      text-align: center;
+    }
+    .soon-card i { font-size: 4rem; color: #ffcd6b; margin-bottom: 20px; }
+    /* COINS white theme */
+    .coins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 28px;
+    }
+    .coin-card {
+      background: #ffffff;
+      border-radius: 36px;
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: 0 12px 28px -12px rgba(0,0,0,0.08);
+      border: 1px solid #e9edf2;
+      transition: 0.2s;
+    }
+    .coin-card:hover { transform: translateY(-5px); box-shadow: 0 18px 30px -12px rgba(0,0,0,0.15);}
+    .coin-img {
+      width: 85px; height: 85px; object-fit: contain; margin-bottom: 12px;
+    }
+    .coin-amount { font-size: 1.9rem; font-weight: 800; margin: 10px 0; color: #1e2a3a; }
+    .coin-price {
+      font-size: 1.5rem; font-weight: 700; color: #2c6e2f;
+      background: #eaf7ec; display: inline-block; padding: 6px 20px; border-radius: 60px;
+    }
+    .buy-coin {
+      background: #2c3e50; color: white; border: none; padding: 10px 18px;
+      border-radius: 40px; font-weight: 700; width: 80%; margin-top: 12px; cursor: pointer;
+    }
+    footer {
+      background: #070b14;
+      padding: 28px;
+      text-align: center;
+      color: #7a88a3;
+      font-size: 0.8rem;
+      border-top: 1px solid #1e293b;
+    }
+    @media (max-width: 780px) {
+      .hero-card h1 { font-size: 2rem; }
+      .section-title { font-size: 1.9rem; }
+      .hero-card { padding: 32px 20px; }
+    }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo-area" id="homeLogoClick">
+    <!-- Server Logo -->
+    <img class="nav-logo" src="https://img.sanishtech.com/u/9aa73b8891e971fcfe38dfd9e71676bd.png" alt="Light Realms Logo">
+    <span class="logo-text">Light Realms</span>
+  </div>
+  <!-- Triple Line Hamburger -->
+  <div class="hamburger" id="hamburgerIcon">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="nav-menu" id="navMenu">
+    <button class="nav-btn" data-nav="home">Home</button>
+    <button class="nav-btn" data-nav="ranks">Ranks</button>
+    <button class="nav-btn" data-nav="keys">Keys</button>
+    <button class="nav-btn" data-nav="coins">Coins</button>
+    <a href="https://discord.gg/r68pk4hgu" target="_blank" class="discord-link-nav">
+      <i class="fab fa-discord"></i> Discord
+    </a>
+  </div>
+</nav>
+
+<main>
+  <!-- PAGE 1: HOME with BANNER IMAGE clearly above the 100+ players stats -->
+  <div id="homeView" class="page-view active-page">
+    <div class="page-section home-bg">
+      <div class="container">
+        <div class="hero-card">
+          <!-- Server Logo Large -->
+          <img class="server-logo-large" src="https://img.sanishtech.com/u/9aa73b8891e971fcfe38dfd9e71676bd.png" alt="Light Realms Logo">
+          <div class="server-badge">
+            <i class="fas fa-flag-checkered"></i> NEPALI SURVIVAL · PVP ARENA
+          </div>
+          <h1>Light Realms</h1>
+          <div class="intro-text">
+            <p><span class="highlight"><i class="fas fa-mountain-sun"></i> Light Realms</span> is the ultimate <strong class="highlight">Nepali survival & PvP server</strong> — a living empire where warriors, builders, and explorers unite. Our community expands daily, bringing intense faction wars, friendly towns, and epic in-game events.</p>
+            <p>🔥 <strong class="highlight">Growing Community</strong> — 100+ active players from Nepal and worldwide. Daily giveaways, tournaments, and instant support.<br>
+            ⚔️ <strong class="highlight">Intense PvP & Survival</strong> — Claim land, raid enemies, and become legend. Custom enchantments and balanced economy.<br>
+            🌄 <strong class="highlight">Nepali Owned & Operated</strong> — Low latency for South Asia, local festivals, and dedicated team.</p>
+            <p>Join the realm that defines Nepali Minecraft! <i class="fas fa-heart" style="color:#FFD966;"></i> Your legend starts now.</p>
+          </div>
+          
+          <!-- ========== BANNER IMAGE (placed above stats as requested) ========== -->
+          <img class="server-banner" src="https://img.sanishtech.com/u/303d9ba2842d79cdbd8db71e45843c62.jpeg" alt="Light Realms Banner">
+          
+          <div class="stats-flex">
+            <div class="stat-pill"><i class="fas fa-users"></i> 100+ Active Players</div>
+            <div class="stat-pill"><i class="fas fa-trophy"></i> #1 PvP Server</div>
+            <div class="stat-pill"><i class="fas fa-clock"></i> 24/7 Uptime</div>
+          </div>
+          <a href="https://discord.gg/r68pk4hgu" target="_blank" class="discord-button-main">
+            <i class="fab fa-discord fa-2x"></i> Join Our Discord
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: RANKS -->
+  <div id="ranksView" class="page-view">
+    <div class="page-section ranks-bg">
+      <div class="container">
+        <h2 class="section-title light-title"><i class="fas fa-crown"></i> Eternal Ranks</h2>
+        <div class="ranks-grid">
+          <div class="rank-card">
+            <img class="rank-img" src="https://img.sanishtech.com/u/958c52ccaf68d9016cc50d35b9cac62a.jpeg" alt="Legend">
+            <div class="rank-name">LEGEND</div>
+            <div class="rank-price">Rs600</div>
+            <button class="buy-rank" data-item="Legend Rank" data-price="600">Purchase</button>
+          </div>
+          <div class="rank-card">
+            <img class="rank-img" src="https://img.sanishtech.com/u/2c17a896f4efdbc7dffff68297557be4.jpeg" alt="God">
+            <div class="rank-name">GOD</div>
+            <div class="rank-price">Rs550</div>
+            <button class="buy-rank" data-item="God Rank" data-price="550">Purchase</button>
+          </div>
+          <div class="rank-card">
+            <img class="rank-img" src="https://img.sanishtech.com/u/ba2b1aca3bbbf7f68bf114a60be9942c.jpeg" alt="Deadliest">
+            <div class="rank-name">DEADLIEST</div>
+            <div class="rank-price">Rs499</div>
+            <button class="buy-rank" data-item="Deadliest Rank" data-price="499">Purchase</button>
+          </div>
+          <div class="rank-card">
+            <img class="rank-img" src="https://img.sanishtech.com/u/55d8b13a08a29b31dd3bf1177e9168f3.jpeg" alt="Elite">
+            <div class="rank-name">ELITE</div>
+            <div class="rank-price">Rs299</div>
+            <button class="buy-rank" data-item="Elite Rank" data-price="299">Purchase</button>
+          </div>
+          <div class="rank-card">
+            <img class="rank-img" src="https://img.sanishtech.com/u/f53c639fdbc63fbb1a265da67daee07a.jpeg" alt="Baron">
+            <div class="rank-name">BARON</div>
+            <div class="rank-price">Rs99</div>
+            <button class="buy-rank" data-item="Baron Rank" data-price="99">Purchase</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 3: KEYS -->
+  <div id="keysView" class="page-view">
+    <div class="page-section keys-bg">
+      <div class="container">
+        <h2 class="section-title light-title"><i class="fas fa-key"></i> Mystery Keys</h2>
+        <div class="soon-card">
+          <i class="fas fa-hourglass-half"></i>
+          <h3>⚡ Coming Soon ⚡</h3>
+          <p>Legendary keys, vote crates, and exclusive loot drops are in development. Unlock rare cosmetics, OP items, and more!</p>
+          <p style="margin-top: 14px;"><i class="fab fa-discord"></i> Stay tuned on our Discord for release updates.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 4: COINS -->
+  <div id="coinsView" class="page-view">
+    <div class="page-section coins-bg">
+      <div class="container">
+        <h2 class="section-title dark-title"><i class="fas fa-coins"></i> Light Coins Store</h2>
+        <div class="coins-grid">
+          <div class="coin-card">
+            <img class="coin-img" src="https://img.sanishtech.com/u/8d7ef1b13a1ff5bc80f32ad1b946198d.jpeg" alt="700 coins">
+            <div class="coin-amount">700 ⚡Coins</div>
+            <div class="coin-price">Rs70</div>
+            <button class="buy-coin" data-item="700 Coins" data-price="70">Buy Now</button>
+          </div>
+          <div class="coin-card">
+            <img class="coin-img" src="https://img.sanishtech.com/u/402ead6c3bec94eb97e84eefba55a46a.jpeg" alt="1400 coins">
+            <div class="coin-amount">1400 ⚡Coins</div>
+            <div class="coin-price">Rs145</div>
+            <button class="buy-coin" data-item="1400 Coins" data-price="145">Buy Now</button>
+          </div>
+          <div class="coin-card">
+            <img class="coin-img" src="https://img.sanishtech.com/u/c71c79a5a02c058507111617235af26c.jpeg" alt="3000 coins">
+            <div class="coin-amount">3000 ⚡Coins</div>
+            <div class="coin-price">Rs220</div>
+            <button class="buy-coin" data-item="3000 Coins" data-price="220">Buy Now</button>
+          </div>
+          <div class="coin-card">
+            <img class="coin-img" src="https://img.sanishtech.com/u/840439ec76ba3ab4d26d1c96f076282e.jpeg" alt="5000 coins">
+            <div class="coin-amount">5000 ⚡Coins</div>
+            <div class="coin-price">Rs280</div>
+            <button class="buy-coin" data-item="5000 Coins" data-price="280">Buy Now</button>
+          </div>
+          <div class="coin-card">
+            <img class="coin-img" src="https://img.sanishtech.com/u/c767263a203047458186785f9479c7c8.jpeg" alt="10000 coins">
+            <div class="coin-amount">10000 ⚡Coins</div>
+            <div class="coin-price">Rs450</div>
+            <button class="buy-coin" data-item="10000 Coins" data-price="450">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p><i class="fas fa-server"></i> Light Realms · Nepal's #1 Survival PvP Experience · Secure purchases via Discord</p>
+  <p>© 2026 Light Realms — Join our community for support and updates.</p>
+</footer>
+
+<script>
+  (function() {
+    // HAMBURGER MENU TOGGLE (triple line)
+    const hamburger = document.getElementById('hamburgerIcon');
+    const navMenu = document.getElementById('navMenu');
+    if (hamburger && navMenu) {
+      hamburger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        navMenu.classList.toggle('open');
+      });
+      const menuItems = navMenu.querySelectorAll('a, button');
+      menuItems.forEach(item => {
+        item.addEventListener('click', () => {
+          navMenu.classList.remove('open');
+        });
+      });
+      document.addEventListener('click', (event) => {
+        if (!navMenu.contains(event.target) && !hamburger.contains(event.target) && navMenu.classList.contains('open')) {
+          navMenu.classList.remove('open');
+        }
+      });
+    }
+
+    // PAGE SWITCHING
+    const views = {
+      home: document.getElementById('homeView'),
+      ranks: document.getElementById('ranksView'),
+      keys: document.getElementById('keysView'),
+      coins: document.getElementById('coinsView')
+    };
+    const navButtons = document.querySelectorAll('.nav-btn');
+    
+    function activatePage(pageId) {
+      Object.values(views).forEach(v => { if(v) v.classList.remove('active-page'); });
+      if(views[pageId]) views[pageId].classList.add('active-page');
+      navButtons.forEach(btn => {
+        if(btn.getAttribute('data-nav') === pageId) {
+          btn.classList.add('active-tab');
+        } else {
+          btn.classList.remove('active-tab');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const target = btn.getAttribute('data-nav');
+        if(target && views[target]) activatePage(target);
+      });
+    });
+    
+    const logoClick = document.getElementById('homeLogoClick');
+    if(logoClick) logoClick.addEventListener('click', () => activatePage('home'));
+    
+    const homeBtnDefault = document.querySelector('.nav-btn[data-nav="home"]');
+    if(homeBtnDefault) homeBtnDefault.classList.add('active-tab');
+    
+    // PURCHASE REDIRECT to Discord purchase channel (TuY23cdH6)
+    const BUY_LINK = 'https://discord.gg/TuY23cdH6';
+    function handlePurchase(itemName, priceNPR) {
+      const confirmMsg = `🛒 Purchase ${itemName} for Rs${priceNPR} NPR?\n\nYou will be redirected to our official Discord purchase channel.`;
+      if (confirm(confirmMsg)) {
+        window.open(BUY_LINK, '_blank');
+        alert(`✓ Thank you! Please complete your ${itemName} purchase inside our Discord server.`);
+      }
+    }
+    document.querySelectorAll('.buy-rank').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const item = btn.getAttribute('data-item') || 'Rank';
+        const price = parseInt(btn.getAttribute('data-price')) || 0;
+        handlePurchase(item, price);
+      });
+    });
+    document.querySelectorAll('.buy-coin').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const item = btn.getAttribute('data-item') || 'Coins Package';
+        const price = parseInt(btn.getAttribute('data-price')) || 0;
+        handlePurchase(item, price);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
